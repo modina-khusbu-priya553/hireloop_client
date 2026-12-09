@@ -3,9 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
-import { buttonVariants } from "@heroui/react";
+import { usePathname, useRouter } from "next/navigation";
+import { Avatar, Button, buttonVariants } from "@heroui/react";
 import logo from "../../public/images/logo.png";
+import { authClient } from "@/lib/auth-client";
+
+
+
+
 
 const navLinks = [
   { label: "Browse Jobs", href: "/jobs" },
@@ -15,6 +20,29 @@ const navLinks = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const router = useRouter();
+
+  const { data: session, isPending } = authClient.useSession();
+  const user = session?.user;
+
+
+  // Handle sign out
+  const handleSignOut = async () => {
+    try {
+      await authClient.signOut({
+        fetchOptions: {
+        onSuccess: () => {
+          router.push("/signin"); // redirect to login page
+        },
+  },
+
+      }); 
+
+    } catch (error) {
+      console.error("Error signing out:", error);
+    }
+  };
+
   const pathname = usePathname();
   const closeMenu = () => setIsOpen(false);
 
@@ -47,26 +75,54 @@ export default function Navbar() {
             {/* Divider */}
             <div className="h-6 w-px bg-white/20" />
 
-            <div className="flex items-center gap-3">
-              <Link
-                href="/signin"
-                className={buttonVariants({
-                  variant: "ghost",
-                  className: "text-[#5C53FE] hover:bg-[#4A41E0] hover:text-white",
-                })}
-              >
-                Sign In
-              </Link>
-              <Link
-                href="/signup"
-                className={buttonVariants({
-                  variant: "primary",
-                  className: "bg-[#5C53FE] hover:bg-[#4A41E0]",
-                })}
-              >
-                Get Started
-              </Link>
-            </div>
+
+              {/* User Avatar */}
+            {
+              user ?
+              <>
+                <div className="flex items-center gap-3">
+                  <Avatar size="sm" className="cursor-pointer ring-2 ring-teal-700/20">
+                    <Avatar.Image alt={user?.name} src={user?.image} />
+                    <Avatar.Fallback className="bg-teal-500/10 text-teal-700">
+                      {user.name?.charAt(0)}
+                    </Avatar.Fallback>
+                  </Avatar>
+
+                  <Button
+                      onClick={handleSignOut}   
+                      className={buttonVariants({
+                      variant: "primary",
+                      className: "bg-[#5C53FE] hover:bg-[#4A41E0]",})}>
+                      Sign Out
+                  </Button>
+
+
+                </div>
+              </> :<>
+                <div className="flex items-center gap-3">
+                  <Link
+                    href="/signin"
+                    className={buttonVariants({
+                      variant: "ghost",
+                      className: "text-[#5C53FE] hover:bg-[#4A41E0] hover:text-white",
+                    })}
+                  >
+                    Sign In
+                  </Link>
+                  <Link
+                    href="/signup"
+                    className={buttonVariants({
+                      variant: "primary",
+                      className: "bg-[#5C53FE] hover:bg-[#4A41E0]",
+                    })}
+                  >
+                    Get Started
+                  </Link>
+                </div>
+              </>
+            }
+
+            
           </div>
 
           {/* Mobile menu button */}

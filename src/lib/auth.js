@@ -15,5 +15,14 @@ export const auth = betterAuth({
     client,
   }),
 
+  // role based user
+
+  user: {
+    additionalFields: {
+      userRole: {
+        default: "seeker", // Default role
+      }
+    }
+  }
 
 });

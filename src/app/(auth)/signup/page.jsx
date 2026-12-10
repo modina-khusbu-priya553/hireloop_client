@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button, Input } from "@heroui/react";
+import { Label, Radio, RadioGroup} from "@heroui/react";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import { FcGoogle } from "react-icons/fc";
 import { toast } from "react-toastify";
@@ -15,6 +16,7 @@ export default function SignUpPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [userRole, setUserRole] = useState("seeker"); // Default role
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -28,7 +30,7 @@ export default function SignUpPage() {
     }
 
     setLoading(true);
-    const { error } = await authClient.signUp.email({ name, email, password });
+    const { error } = await authClient.signUp.email({ name, email, password, userRole });
     setLoading(false);
 
     if (error) {
@@ -53,8 +55,14 @@ export default function SignUpPage() {
         <h1 className="text-center text-2xl font-bold">Create your account</h1>
 
         <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
+
+          {/* Name input */}
           <Input name="name" aria-label="Name" placeholder="Your name" required />
+
+          {/* Email input */}
           <Input name="email" type="email" aria-label="Email" placeholder="Email" required />
+
+          {/* Password input with show/hide toggle */}
           <div className="relative">
             <Input
               name="password"
@@ -77,10 +85,36 @@ export default function SignUpPage() {
           {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
           {success && <p className="text-sm text-green-400">{success}</p>}
 
+          {/* User role selection */}
+
+           <div className="flex flex-col gap-4">
+            <Label>User Role</Label>
+            <RadioGroup defaultValue="seeker" name="userRole" onChange = {value => setUserRole(value)} orientation="horizontal">
+              <Radio value="seeker">
+                <Radio.Content>
+                  <Radio.Control>
+                    <Radio.Indicator />
+                  </Radio.Control>
+                  Seeker
+                </Radio.Content>
+              </Radio>
+              <Radio value="recruiter">
+                <Radio.Content>
+                  <Radio.Control>
+                    <Radio.Indicator />
+                  </Radio.Control>
+                  Recruiter
+                </Radio.Content>
+              </Radio>
+            </RadioGroup>
+          </div>
+
           <Button type="submit" isDisabled={loading} className="w-full bg-[#5C53FE]">
             {loading ? "Creating account..." : "Sign Up"}
           </Button>
         </form>
+
+        {/* Google sign up button */}
 
         <Button variant="outline" onPress={handleGoogle} className="mt-3 w-full text-white">
           <FcGoogle /> Sign up with Google

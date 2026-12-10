@@ -1,7 +1,9 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
 import globe from "../../public/images/globe.png";
 import { LuSearch, LuMapPin, LuBriefcase, LuBuilding2, LuUsers, LuStar } from "react-icons/lu";
+import { motion } from "motion/react";
 
 const trending = ["Product Designer", "AI Engineering", "Dev-ops Engineer"];
 
@@ -19,10 +21,24 @@ export default function Banner() {
       <section className="flex flex-col items-center relative z-10 bg-gradient-to-b from-[#222222] to-transparent px-4 pb-16 pt-36 text-center">
         <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 font-mono text-sm">
           💼 <span className="font-bold">50,000+</span>{" "}
-          <span className="text-gray-400">NEW JOBS THIS MONTH</span>
+          <motion.span
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+            className="text-gray-400"
+          >
+            NEW JOBS THIS MONTH
+          </motion.span>
         </div>
 
-        <h1 className="mt-8 text-4xl font-bold md:text-5xl">Find Your Dream Job Today</h1>
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="mt-8 text-xl md:text-4xl font-bold lg:text-5xl"
+        >
+          Find Your Dream Job Today
+        </motion.h1>
         <p className="mt-4 max-w-xl text-gray-400">
           HireLoop connects top talent with world-class companies. Browse thousands of curated
           opportunities and land your next role — faster.
@@ -84,22 +100,36 @@ export default function Banner() {
         />
 
         <div className="relative mx-auto w-full max-w-7xl">
-          <h2 className="text-center text-xl md:text-2xl text-gray-300 lg:text-3xl">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.5 }}
+            className="text-center text-xl md:text-2xl text-gray-300 lg:text-3xl"
+          >
             Assisting over <span className="font-semibold text-white">15,000 job seekers</span>
             <br />
             find their dream positions.
-          </h2>
+          </motion.h2>
 
           <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {stats.map(({ value, label, Icon }) => (
-              <div
+            {stats.map(({ value, label, Icon }, index) => (
+              <motion.div
                 key={label}
-                className="rounded-xl border border-white/10 bg-gradient-to-b from-black to-[#1a1a1a] p-4"
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.5, delay: index * 0.12 },
+                }}
+                whileHover={{ y: -6, transition: { duration: 0.2 } }}
+                viewport={{ once: true, amount: 0.3 }}
+                className="rounded-xl border border-white/10 bg-gradient-to-b from-black to-[#1a1a1a] p-4 transition-colors hover:border-[#5C53FE]/60"
               >
                 <Icon className="h-5 w-5" />
                 <p className="mt-10 text-4xl font-semibold">{value}</p>
                 <p className="mt-2 text-sm text-gray-300">{label}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

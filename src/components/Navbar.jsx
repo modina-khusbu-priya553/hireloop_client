@@ -25,6 +25,12 @@ export default function Navbar() {
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
 
+  // Remove Navbar when user is on their dashboard
+  const pathname = usePathname();
+  if (pathname.includes("dashboard")){
+    return null;
+  }
+
 
   // Handle sign out
   const handleSignOut = async () => {
@@ -43,7 +49,6 @@ export default function Navbar() {
     }
   };
 
-  const pathname = usePathname();
   const closeMenu = () => setIsOpen(false);
 
   const linkClass = (href) =>

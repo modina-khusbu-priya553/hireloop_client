@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { FaFacebookF, FaPinterestP, FaLinkedinIn } from "react-icons/fa6";
 import logo from "../../public/images/logo.png";
+import { usePathname } from 'next/navigation';
 
 const footerColumns = [
   {
@@ -39,7 +40,13 @@ const socialLinks = [
 ];
 
 const Footer = () => {
-      return (
+
+    // Remove Footer when user is on their dashboard
+    const pathname = usePathname();
+    if (pathname.includes("dashboard")){
+      return null;
+    }
+    return (
     <footer className="bg-black text-gray-400">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         {/* Top: logo on the left, link columns on the right */}

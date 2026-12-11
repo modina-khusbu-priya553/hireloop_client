@@ -98,7 +98,7 @@ export default function DashboardSidebar({ mobileOpen, onClose }) {
           mobile  = fixed, slides in and out (translate-x)
           desktop = lg:static, always visible */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-black p-4 text-white transition-transform lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-white/10 bg-black p-4 text-white transition-transform lg:static lg:translate-x-0 ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >

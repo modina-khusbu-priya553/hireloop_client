@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { Avatar, Button, buttonVariants } from "@heroui/react";
-import logo from "../../public/images/logo.png";
+import logo from "../../../public/images/logo.png";
 import { authClient } from "@/lib/auth-client";
 
 

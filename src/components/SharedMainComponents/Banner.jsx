@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import globe from "../../public/images/globe.png";
+import globe from "../../../public/images/globe.png";
 import { LuSearch, LuMapPin, LuBriefcase, LuBuilding2, LuUsers, LuStar } from "react-icons/lu";
 import { motion } from "motion/react";
 

@@ -3,7 +3,7 @@ import React from 'react';
 import Link from "next/link";
 import Image from "next/image";
 import { FaFacebookF, FaPinterestP, FaLinkedinIn } from "react-icons/fa6";
-import logo from "../../public/images/logo.png";
+import logo from "../../../public/images/logo.png";
 import { usePathname } from 'next/navigation';
 
 const footerColumns = [

@@ -23,7 +23,7 @@ export default function DashboardNavbar({ onMenuClick }) {
 
       {/* Logo (on desktop the sidebar already has the logo, so it is hidden there) */}
       <Link href="/" className="lg:hidden">
-        <Image src={logo} alt="Hireloop Logo" width={112} height={36} className="h-9 w-28" />
+        <Image src={logo} alt="Hireloop Logo" width={100} height={30} className="h-9 w-28" />
       </Link>
 
       {/* Search: submits to the /jobs page, like /jobs?q=react */}

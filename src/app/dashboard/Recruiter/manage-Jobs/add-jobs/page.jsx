@@ -102,7 +102,7 @@ const AddNewJobsPage = () => {
     country: isRemote ? "" : form.country.trim(),
     isPubliclyVisible: true,
     status: "active",
-    companyId: "COMPANY_ID_HERE",
+    companyId: "company_123",
   };
 
   const res = await createJob(payload);

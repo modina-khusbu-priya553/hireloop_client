@@ -22,6 +22,7 @@ const navMenu = {
     { title: "Dashboard", path: "/dashboard/recruiter" },
     { title: "Manage Jobs", path: "/dashboard/recruiter/manage-Jobs" },
     {title: "Add Job", path: "/dashboard/recruiter/manage-Jobs/add-jobs"},
+    {title: "Company", path: "/dashboard/recruiter/company"},
     { title: "Applications", path: "/dashboard/recruiter/applications" },
     { title: "Settings", path: "/dashboard/recruiter/settings" },
   ],

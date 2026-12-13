@@ -1,6 +1,6 @@
 import React from 'react';
 
-const RecruiterManagePage = () => {
+const RecruiterManageJobsPage = () => {
     return (
         <div>
             manage jobs
@@ -8,4 +8,4 @@ const RecruiterManagePage = () => {
     );
 };
 
-export default RecruiterManagePage;
+export default RecruiterManageJobsPage;

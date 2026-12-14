@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Button, FieldError, Form, Input, Label, ListBox, Select, TextArea, TextField } from "@heroui/react";
 import { FiGlobe, FiUpload } from "react-icons/fi";
 import { toast } from "react-toastify";
+import { createCompany } from "@/lib/actions/companies";
 
 const inputClass = "border border-white/10 bg-white/5 text-white shadow-none placeholder:text-gray-500";
 const labelClass = "text-sm font-medium text-white";
@@ -12,16 +14,20 @@ const industries = ["Technology", "Finance", "Healthcare", "Education", "Marketi
 const employeeRanges = ["1-10", "11-50", "51-200", "201-500", "500+"];
 
 const CompanyRegisterForm = () => {
+  const router = useRouter();
   const [fileName, setFileName] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget));
+    const formEl = e.currentTarget;
+    const data = Object.fromEntries(new FormData(formEl));
+
     const logoFile = data.logo; // the selected image file
     delete data.logo;
 
     setLoading(true);
+
     try {
       // Upload the logo to imgbb (logo is optional)
       let logoUrl = "";
@@ -45,13 +51,23 @@ const CompanyRegisterForm = () => {
         // the form shows "https://" before the website, so add it back here
         website: data.website ? "https://" + data.website.replace(/^https?:\/\//, "") : "",
         logo: logoUrl,
+        status: "pending",
       };
 
-      // TODO: send payload to the API to save the company
-      console.log(payload);
+      // Save the company
+      const res = await createCompany(payload);
+
+      if (res.insertedId) {
+        toast.success("Company registration successful");
+        formEl.reset();
+        setFileName("");
+        router.push("/dashboard/recruiter");
+      } else {
+        toast.error("Could not register. Please try again.");
+      }
     } catch (error) {
       console.error(error);
-      toast.error("Could not upload the logo. Please try again.");
+      toast.error("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }

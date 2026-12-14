@@ -5,7 +5,7 @@ import { FiPlus } from "react-icons/fi";
 import CompanyRegisterForm from "./CompanyRegisterForm";
 
 // Button that opens a modal with the company register form
-const CompanyRegisterModal = () => {
+const CompanyRegisterModal = ({ recruiter}) => {
   return (
     <Modal>
       <Button className="mt-6 bg-[#5C53FE] hover:bg-[#4A41E0]">
@@ -23,7 +23,7 @@ const CompanyRegisterModal = () => {
 
             <Modal.Body>
               <div className="p-1">
-                <CompanyRegisterForm />
+                <CompanyRegisterForm  recruiter={ recruiter}/>
               </div>
             </Modal.Body>
           </Modal.Dialog>

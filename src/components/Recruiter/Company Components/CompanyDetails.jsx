@@ -16,7 +16,7 @@ const InfoItem = ({ Icon, label, value }) => (
 );
 
 // company: { name, logo, industry, location, employeeCount, description, status }
-const CompanyDetails = ({ company }) => {
+const CompanyDetails = ({ company,  recruiter }) => {
   return (
     <div className="mt-6 rounded-xl border border-white/10 bg-[#0e0b0b] p-6">
       {/* Top: logo, name, status and edit button */}

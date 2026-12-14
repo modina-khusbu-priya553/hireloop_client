@@ -13,7 +13,8 @@ const labelClass = "text-sm font-medium text-white";
 const industries = ["Technology", "Finance", "Healthcare", "Education", "Marketing", "Manufacturing", "Retail", "Other"];
 const employeeRanges = ["1-10", "11-50", "51-200", "201-500", "500+"];
 
-const CompanyRegisterForm = () => {
+const CompanyRegisterForm = ({ recruiter}) => {
+  console.log(recruiter)
   const router = useRouter();
   const [fileName, setFileName] = useState("");
   const [loading, setLoading] = useState(false);
@@ -52,6 +53,7 @@ const CompanyRegisterForm = () => {
         website: data.website ? "https://" + data.website.replace(/^https?:\/\//, "") : "",
         logo: logoUrl,
         status: "pending",
+        recruiterId:  recruiter.id
       };
 
       // Save the company

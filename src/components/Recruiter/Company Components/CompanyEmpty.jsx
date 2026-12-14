@@ -2,7 +2,7 @@ import { FiBriefcase } from "react-icons/fi";
 import CompanyRegisterModal from "./CompanyRegisterModal";
 
 // Shown when the recruiter has not registered a company yet
-const CompanyEmpty = () => {
+const CompanyEmpty = ({ recruiter}) => {
   return (
     <div className="mt-6 flex flex-col items-center rounded-xl border border-white/10 bg-[#111111] px-6 py-14 text-center">
       <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#5C53FE]/20 text-[#8F89FF]">
@@ -14,7 +14,7 @@ const CompanyEmpty = () => {
       </p>
 
       
-      <CompanyRegisterModal />
+      <CompanyRegisterModal recruiter={recruiter}/>
     </div>
   );
 };

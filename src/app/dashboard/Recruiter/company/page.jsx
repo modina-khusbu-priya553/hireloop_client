@@ -1,5 +1,6 @@
 import CompanyDetails from "@/components/Recruiter/Company Components/CompanyDetails";
 import CompanyEmpty from "@/components/Recruiter/Company Components/CompanyEmpty";
+import { getRecruiterCompany } from "@/lib/api/companies";
 import { getUserSession } from "@/lib/core/session";
 import { Suspense } from "react";
 
@@ -11,9 +12,11 @@ const CompanyContent = async () => {
   const user = await getUserSession();
 
 
-  // TODO: get the recruiter's company from the API.
+  // company info
+
+  const companyData = await getRecruiterCompany(user?.id);
   // It stays null until a company is registered.
-  const company = null;
+  const company = companyData?._id ? companyData : null;
 
   return company ? <CompanyDetails company={company} recruiter={user}/> : <CompanyEmpty recruiter={user}/>;
 }

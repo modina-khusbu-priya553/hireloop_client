@@ -16,7 +16,7 @@ const InfoItem = ({ Icon, label, value }) => (
 );
 
 // company: { name, logo, industry, location, employeeCount, description, status }
-const CompanyDetails = ({ company,  recruiter }) => {
+const CompanyDetails = ({ company }) => {
   return (
     <div className="mt-6 rounded-xl border border-white/10 bg-[#0e0b0b] p-6">
       {/* Top: logo, name, status and edit button */}
@@ -37,7 +37,7 @@ const CompanyDetails = ({ company,  recruiter }) => {
               {company.name?.charAt(0)}
             </div>
           )}
-          <div>
+          <div className="flex gap-2 items-center">
             <h2 className="text-xl font-semibold text-white">{company.name}</h2>
             <div className="mt-1">
               <CompanyStatusBadge status={company.status} />
@@ -49,7 +49,7 @@ const CompanyDetails = ({ company,  recruiter }) => {
           href="/"
           className={buttonVariants({ variant: "outline", className: "border-white/20 text-white" })}
         >
-          <FiEdit2 /> Edit
+          <FiEdit2 /> Edit Profile
         </Link>
       </div>
 

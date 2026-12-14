@@ -1,6 +1,5 @@
-import Link from "next/link";
-import { buttonVariants } from "@heroui/react";
-import { FiBriefcase, FiPlus } from "react-icons/fi";
+import { FiBriefcase } from "react-icons/fi";
+import CompanyRegisterModal from "./CompanyRegisterModal";
 
 // Shown when the recruiter has not registered a company yet
 const CompanyEmpty = () => {
@@ -13,12 +12,9 @@ const CompanyEmpty = () => {
       <p className="mt-1 max-w-sm text-sm text-gray-400">
         Register your company to start posting jobs. An admin will review and approve it.
       </p>
-      <Link
-        href="/dashboard/recruiter/company/register"
-        className={buttonVariants({ variant: "primary", className: "mt-6 bg-[#5C53FE] hover:bg-[#4A41E0]" })}
-      >
-        <FiPlus /> Register Company
-      </Link>
+
+      
+      <CompanyRegisterModal />
     </div>
   );
 };

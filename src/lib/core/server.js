@@ -6,7 +6,10 @@ const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 export const serverFetch = async(path) =>{
     const res = await fetch(`${baseUrl}${path}`);
 
-    return res.json();
+    const text = await res.text();
+
+    // if no data is there then it will send null not empty
+    return text ? JSON.parse(text) : null;
 }
 
 

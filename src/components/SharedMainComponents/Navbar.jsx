@@ -23,7 +23,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
 
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session} = authClient.useSession();
   const user = session?.user;
 
   // Remove Navbar when user is on their dashboard

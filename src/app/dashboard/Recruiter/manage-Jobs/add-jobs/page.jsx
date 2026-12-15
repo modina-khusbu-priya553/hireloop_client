@@ -4,6 +4,8 @@ import { getLoggedInRecruiterCompany } from "@/lib/api/companies";
 
 // The data is fetched here, inside <Suspense>
 const AddJobContent = async () => {
+
+    // get company data from here
   const company = await getLoggedInRecruiterCompany();
 
   return <AddNewJobsFormPage company={company} />;

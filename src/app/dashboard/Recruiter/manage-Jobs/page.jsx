@@ -4,16 +4,20 @@ import { FiPlus } from "react-icons/fi";
 import { getCompanyJobs } from "@/lib/api/jobs";
 import JobTable from "@/components/Recruiter/JobTable";
 import EmptyJob from "@/components/Recruiter/EmptyJob";
+import { getLoggedInRecruiterCompany } from "@/lib/api/companies";
 
 const RecruiterManageJobsPage = async () => {
-  const companyId = "company_123"; // TODO: take this from the recruiter's company
+
+  // get company data
+  const company= await getLoggedInRecruiterCompany();
+  const companyId = company?._id
 
   // Jobs of this company from the API
   const data = await getCompanyJobs(companyId);
   const jobs = Array.isArray(data) ? data : [];
 
   // Plan limit. TODO: jobLimit will come from the company's plan (3 / 10 / 50)
-  const jobLimit = 3;
+  const jobLimit = 5;
   const activeJobs = jobs.filter((job) => job.status === "active").length;
   const isLimitReached = activeJobs >= jobLimit;
 
@@ -35,7 +39,7 @@ const RecruiterManageJobsPage = async () => {
           </Button>
         ) : (
           <Link
-            href="/dashboard/recruiter/manage-jobs/add-job"
+            href="/dashboard/recruiter/manage-Jobs/add-jobs"
             className={buttonVariants({ variant: "primary", className: "bg-[#5C53FE] hover:bg-[#4A41E0]" })}
           >
             <FiPlus /> Post New Job

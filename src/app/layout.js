@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/SharedMainComponents/Navbar";
 import Footer from "@/components/SharedMainComponents/Footer";
 import { ToastContainer, toast } from 'react-toastify';
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,14 +28,20 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased flex min-h-screen flex-col`}
     >
       <body className="min-h-full flex flex-col">
-        <Navbar />
+        {/* Navbar reads the URL (usePathname), so it must be inside Suspense */}
+        <Suspense fallback={null}>
+          <Navbar />
+        </Suspense>
         
        
         <main className="flex-1">
           {children}
         </main>
         <ToastContainer />
-        <Footer />
+        {/* Navbar reads the URL (usePathname), so it must be inside Suspense */}
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
       </body>
     </html>
   );

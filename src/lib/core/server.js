@@ -8,6 +8,11 @@ export const serverFetch = async(path) =>{
 
     const text = await res.text();
 
+    if (!res.ok) {
+    console.error(`serverFetch ${path} failed with status ${res.status}`);
+    return null;
+  }
+
     // if no data is there then it will send null not empty
     return text ? JSON.parse(text) : null;
 }

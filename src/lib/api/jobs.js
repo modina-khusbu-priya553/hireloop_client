@@ -21,3 +21,10 @@ export const getCompanyJobs = async (companyId, status = 'active') => {
 export const getAllJobs = async () => {
     return serverFetch(`/api/jobs`);
 };
+
+// get jobs by job id
+export const getJobDetails = async(jobId) =>{
+    return serverFetch(`/api/jobs/${jobId}`);
+    // const res = await fetch(`${baseUrl}/api/jobs/${jobId}`);
+    // return res.json();
+}

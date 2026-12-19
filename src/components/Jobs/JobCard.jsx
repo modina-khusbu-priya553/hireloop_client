@@ -18,9 +18,8 @@ const JobCard = ({ job }) => {
   const symbol = currencySymbols[job.currency] || job.currency;
 
   // "€27–€40/hour"
-  const salary = `${symbol}${job.minSalary}–${symbol}${job.maxSalary}${
-    job.salaryFrequency ? job.salaryFrequency.replace("per ", "/") : ""
-  }`;
+  const frequency = job.salaryFrequency?.replace("per ", "");
+  const salary = `${symbol}${job.minSalary}–${symbol}${job.maxSalary}${frequency ? `/${frequency}` : ""}`;
 
   const location = job.isRemote ? "Remote" : `${job.city}, ${job.country}`;
 

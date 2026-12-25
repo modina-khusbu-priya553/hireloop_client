@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button, Input } from "@heroui/react";
 import { Label, Radio, RadioGroup} from "@heroui/react";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
@@ -18,7 +18,12 @@ export default function SignUpPage() {
   const [success, setSuccess] = useState("");
   const [userRole, setUserRole] = useState("seeker"); // Default role
 
-  const handleSubmit = async (e) => {
+  // useSearchParams hook to read current url of the page
+  
+    const searchParams = useSearchParams();
+    const redirectTo = searchParams.get("redirect" || "/");
+
+  const handleSignUp = async (e) => {
     e.preventDefault();
     setError("");
     setSuccess("");
@@ -40,7 +45,7 @@ export default function SignUpPage() {
 
     setSuccess("Account created successfully!");
     toast.success("Account created successfully!");
-    setTimeout(() => router.push("/"), 1500);
+    setTimeout(() => router.push(redirectTo), 1500);
   };
 
   const handleGoogle = async () => {
@@ -54,7 +59,7 @@ export default function SignUpPage() {
       <div className="w-full max-w-md rounded-2xl bg-[#323131] p-8 text-white">
         <h1 className="text-center text-2xl font-bold">Create your account</h1>
 
-        <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
+        <form onSubmit={handleSignUp} className="mt-6 flex flex-col gap-4">
 
           {/* Name input */}
           <Input name="name" aria-label="Name" placeholder="Your name" required />
@@ -120,9 +125,11 @@ export default function SignUpPage() {
           <FcGoogle /> Sign up with Google
         </Button>
 
+
+        {/* Navigation */}
         <p className="mt-6 text-center text-sm text-gray-400">
           Already have an account?{" "}
-          <Link href="/signin" className="text-[#5C53FE]">Sign in</Link>
+          <Link href={`/signin?redirect=${redirectTo}`} className="text-[#5C53FE]">Sign in</Link>
         </p>
         <p className="mt-2 text-center text-sm">
           <Link href="/" className="text-gray-400">← Back to home</Link>

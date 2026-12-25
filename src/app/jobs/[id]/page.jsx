@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Button } from "@heroui/react";
 import { FiMapPin, FiBriefcase, FiDollarSign, FiClock, FiTag } from "react-icons/fi";
 import { getJobDetails } from "@/lib/api/jobs";
+import Link from "next/link";
 
 const currencySymbols = { USD: "$", EUR: "€", GBP: "£", INR: "₹", BDT: "৳" };
 
@@ -77,8 +78,15 @@ const JobDetailsPage = async ({ params }) => {
           <InfoRow Icon={FiDollarSign} label="Salary" value={salary} />
           <InfoRow Icon={FiClock} label="Apply before" value={deadline} />
 
-          {/* TODO: add the apply function later */}
-          <Button className="w-full bg-[#5C53FE] hover:bg-[#4A41E0]">Apply Now</Button>
+          
+        <Link
+            href={`/jobs/${id}/apply`}
+            className="flex w-full items-center justify-center 
+            rounded-xl bg-[#5C53FE] px-6 py-3 text-sm font-semibold text-white 
+            shadow-md transition-all duration-200 hover:bg-[#4A41E0] hover:shadow-lg active:scale-[0.98]"
+            >
+            Apply Now
+        </Link>
         </div>
       </div>
     </div>

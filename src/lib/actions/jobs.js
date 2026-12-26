@@ -1,8 +1,10 @@
 "use server";
 
+import { serverMutation } from "../core/server";
+
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
 
-// create job api
+// create post job api for recruiter
 export const createJob = async (newJobData) => {
   const res = await fetch(`${baseUrl}/api/jobs`, {
     method: "POST",
@@ -19,3 +21,4 @@ export const createJob = async (newJobData) => {
     return { error: `Server error ${res.status}` };
   }
 };
+

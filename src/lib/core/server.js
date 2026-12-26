@@ -19,7 +19,7 @@ export const serverFetch = async(path) =>{
 
 
 
-// server Mutaiton
+// server Mutaiton share api 
 
 export const serverMutation = async (path, data) =>{
     const res = await fetch(`${baseUrl}${path}`,{

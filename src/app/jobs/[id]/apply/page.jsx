@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import React from 'react';
 import { FiLock } from 'react-icons/fi';
+import JobApplyForm from './JobApplyForm';
 
 const ApplyPage = async({params}) => {
 
@@ -48,11 +49,13 @@ const ApplyPage = async({params}) => {
         );
     }
 
+
+    // get job details
     const job = await getJobDetails(id);
-    // console.log(job)
+    console.log(job)
     return (
         <div>
-            apply 
+            <JobApplyForm applicant={user} job={job}></JobApplyForm>
         </div>
     );
 };

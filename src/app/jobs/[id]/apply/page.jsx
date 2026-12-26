@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation';
 import React from 'react';
 import { FiLock } from 'react-icons/fi';
 import JobApplyForm from './JobApplyForm';
+import { getJobApplicationDataByApplicant } from '@/lib/api/application';
 
 const ApplyPage = async({params}) => {
 
@@ -49,13 +50,34 @@ const ApplyPage = async({params}) => {
         );
     }
 
+    // handle application by applicantId/user id and check how may jobs are applied
+
+    const application = await getJobApplicationDataByApplicant(user.id);
+
+    // TODO: create subscription based plan for job seeker for
+
+    const plan = {
+        name: 'Free',
+        maxApplicationPerMonth: 3
+    }
+    console.log(application)
+
 
     // get job details
     const job = await getJobDetails(id);
-    console.log(job)
+
     return (
-        <div>
-            <JobApplyForm applicant={user} job={job}></JobApplyForm>
+        <div className='max-w-7xl mx-auto py-10'>
+            <h2>u have applied : {application.length} out of {plan.maxApplicationPerMonth}</h2>
+
+            {/* TODO purches plan */}
+            <p>Purchase plan to apply for more positions. <Link href="/">plan</Link></p>
+
+            {/* show conditional job application form subscription based */}
+
+            {application.length < plan.maxApplicationPerMonth && (
+                <JobApplyForm applicant={user} job={job}></JobApplyForm>
+            )}
         </div>
     );
 };

@@ -60,25 +60,60 @@ const ApplyPage = async({params}) => {
         name: 'Free',
         maxApplicationPerMonth: 3
     }
-    console.log(application)
-
 
     // get job details
     const job = await getJobDetails(id);
 
+    // how many applications are used, and is the limit reached
+    const applied = Array.isArray(application) ? application.length : 0;
+    const limit = plan.maxApplicationPerMonth;
+    const isLimitReached = applied >= limit;
+    const percent = Math.min((applied / limit) * 100, 100);
+
     return (
-        <div className='max-w-7xl mx-auto py-10'>
-            <h2>u have applied : {application.length} out of {plan.maxApplicationPerMonth}</h2>
+        <>
+            {/* Plan and application usage */}
+            <div className="mx-auto max-w-7xl px-4 pt-10 text-white sm:px-6 lg:px-8">
+                <div className="mx-auto max-w-2xl rounded-2xl border border-white/10 bg-[#111111] p-6">
+                    <div className="flex items-center justify-between">
+                        <h2 className="font-semibold">Your applications this month</h2>
+                        <span className="rounded-full bg-[#5C53FE]/20 px-3 py-1 text-xs font-medium text-[#8F89FF]">
+                            {plan.name} plan
+                        </span>
+                    </div>
 
-            {/* TODO purches plan */}
-            <p>Purchase plan to apply for more positions. <Link href="/">plan</Link></p>
+                    {/* Progress bar */}
+                    <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10">
+                        <div
+                            className={`h-full rounded-full ${isLimitReached ? "bg-red-400" : "bg-[#5C53FE]"}`}
+                            style={{ width: `${percent}%` }}
+                        />
+                    </div>
+                    <p className="mt-2 text-sm text-gray-400">
+                        You have applied to {applied} out of {limit} jobs.
+                    </p>
 
-            {/* show conditional job application form subscription based */}
+                    {/* Upgrade message when the limit is reached */}
+                    {isLimitReached && (
+                        <div className="mt-5 rounded-lg border border-red-500/30 bg-red-500/10 p-4">
+                            <p className="text-sm text-red-300">
+                                You reached your monthly limit. Upgrade your plan to apply for more jobs.
+                            </p>
+                            {/* TODO: link to the plan purchase page */}
+                            <Link
+                                href="/plans"
+                                className={buttonVariants({ variant: "primary", className: "mt-3 bg-[#5C53FE] hover:bg-[#4A41E0]" })}
+                            >
+                                View Plans
+                            </Link>
+                        </div>
+                    )}
+                </div>
+            </div>
 
-            {application.length < plan.maxApplicationPerMonth && (
-                <JobApplyForm applicant={user} job={job}></JobApplyForm>
-            )}
-        </div>
+            {/* Show the form only if the limit is not reached */}
+            {!isLimitReached && <JobApplyForm applicant={user} job={job} />}
+        </>
     );
 };
 

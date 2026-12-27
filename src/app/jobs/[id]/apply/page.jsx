@@ -7,6 +7,7 @@ import React from 'react';
 import { FiLock } from 'react-icons/fi';
 import JobApplyForm from './JobApplyForm';
 import { getJobApplicationDataByApplicant } from '@/lib/api/application';
+import { getPlanById } from '@/lib/api/plans';
 
 const ApplyPage = async({params}) => {
 
@@ -53,20 +54,20 @@ const ApplyPage = async({params}) => {
     // handle application by applicantId/user id and check how may jobs are applied
 
     const application = await getJobApplicationDataByApplicant(user.id);
+    
+
 
     // TODO: create subscription based plan for job seeker for
 
-    const plan = {
-        name: 'Free',
-        maxApplicationPerMonth: 3
-    }
+    const plan = await getPlanById(user?.plan || 'seeker_free');
+    console.log(plan)
 
     // get job details
     const job = await getJobDetails(id);
 
     // how many applications are used, and is the limit reached
     const applied = Array.isArray(application) ? application.length : 0;
-    const limit = plan.maxApplicationPerMonth;
+    const limit = plan.maxApplications;
     const isLimitReached = applied >= limit;
     const percent = Math.min((applied / limit) * 100, 100);
 
@@ -99,6 +100,7 @@ const ApplyPage = async({params}) => {
                             <p className="text-sm text-red-300">
                                 You reached your monthly limit. Upgrade your plan to apply for more jobs.
                             </p>
+                            
                             {/* TODO: link to the plan purchase page */}
                             <Link
                                 href="/plans"

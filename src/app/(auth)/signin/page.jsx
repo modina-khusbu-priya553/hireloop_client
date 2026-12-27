@@ -19,7 +19,7 @@ const SignInPage = () => {
   // useSearchParams hook to read current url of the page
 
   const searchParams = useSearchParams();
-  const redirectTo = searchParams.get("redirect" || "/");
+  const redirectTo = searchParams.get("redirect") || "/";
 
 
   const handleSignIn = async (e) => {

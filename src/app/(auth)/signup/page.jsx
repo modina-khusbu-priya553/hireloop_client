@@ -19,9 +19,8 @@ export default function SignUpPage() {
   const [userRole, setUserRole] = useState("seeker"); // Default role
 
   // useSearchParams hook to read current url of the page
-  
     const searchParams = useSearchParams();
-    const redirectTo = searchParams.get("redirect" || "/");
+    const redirectTo = searchParams.get("redirect") || "/";
 
   const handleSignUp = async (e) => {
     e.preventDefault();
@@ -34,8 +33,13 @@ export default function SignUpPage() {
       return;
     }
 
+
+    // set user role's plan
+
+    const plan = userRole === 'seeker' ? 'seeker_free' : 'recruiter_free';
+
     setLoading(true);
-    const { error } = await authClient.signUp.email({ name, email, password, userRole });
+    const { error } = await authClient.signUp.email({ name, email, password, userRole, plan });
     setLoading(false);
 
     if (error) {

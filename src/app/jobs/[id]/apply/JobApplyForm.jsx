@@ -34,7 +34,7 @@ const JobApplyForm = ({ job, applicant }) => {
         applicantEmail: applicant?.email,
     };
 
-    console.log(payload)
+   
 
     // handle submit api
     try {

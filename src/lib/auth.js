@@ -21,6 +21,9 @@ export const auth = betterAuth({
     additionalFields: {
       userRole: {
         default: "seeker", // Default role
+      },
+      plan: {
+        default: "seeker_free" //default plan
       }
     }
   }

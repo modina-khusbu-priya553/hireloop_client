@@ -24,6 +24,8 @@ export default async function Success({ searchParams }) {
   }
 
   if (status === 'complete') {
+
+    // update the user table about the new plan
     // 1900 -> "$19.00"
     const amount = new Intl.NumberFormat('en-US', {
       style: 'currency',

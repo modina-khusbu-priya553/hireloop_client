@@ -9,12 +9,14 @@ const plans = {
   seekers: [
     {
       name: "Free",
+      id: "seeker_free",
       price: "$0",
       period: "forever",
       features: ["Browse & save up to 10 jobs", "Apply to up to 3 jobs per month", "Basic profile", "Email alerts"],
     },
     {
       name: "Pro",
+      id: "seeker_pro",
       price: "$19",
       period: "month",
       popular: true,
@@ -22,6 +24,7 @@ const plans = {
     },
     {
       name: "Premium",
+      id: "seeker_premium",
       price: "$39",
       period: "month",
       features: [
@@ -36,6 +39,7 @@ const plans = {
   recruiters: [
     {
       name: "Free",
+      id: "recruiter_free",
       price: "$0",
       period: "forever",
       features: [
@@ -47,6 +51,7 @@ const plans = {
     },
     {
       name: "Growth",
+      id: "recruiter_growth",
       price: "$49",
       period: "month",
       popular: true,
@@ -54,6 +59,7 @@ const plans = {
     },
     {
       name: "Enterprise",
+      id: "recruiter_enterprise",
       price: "$149",
       period: "month",
       features: [
@@ -76,6 +82,7 @@ const PricingPlans = () => {
       {/* Toggle: job seekers / recruiters */}
       <div className="mx-auto flex w-fit rounded-full border border-white/10 bg-[#111111] p-1">
         <button
+          id={`choose-${plans.id}`} 
           type="button"
           aria-pressed={audience === "seekers"}
           onClick={() => setAudience("seekers")}
@@ -140,7 +147,11 @@ const PricingPlans = () => {
                 {/* tell the API which plan was chosen */}
                 <input type="hidden" name="audience" value={audience} />
                 <input type="hidden" name="plan" value={plan.name} />
+
+                {/* for plan id for payment */}
+                <input type="hidden" name="plan_id" value={plan.id}/>
                 <Button
+                  id={`choose-${plan.id}`} 
                   type="submit"
                   className={`w-full ${plan.popular ? "bg-[#5C53FE] hover:bg-[#4A41E0]" : "bg-white/10 hover:bg-white/20"}`}
                 >

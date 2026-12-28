@@ -1,6 +1,7 @@
 import { getJobDetails } from '@/lib/api/jobs';
 import { getUserSession } from '@/lib/core/session';
 import { buttonVariants } from '@heroui/styles';
+import { Chip } from '@heroui/react';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import React from 'react';
@@ -54,13 +55,8 @@ const ApplyPage = async({params}) => {
     // handle application by applicantId/user id and check how may jobs are applied
 
     const application = await getJobApplicationDataByApplicant(user.id);
-    
-
-
-    // TODO: create subscription based plan for job seeker for
 
     const plan = await getPlanById(user?.plan || 'seeker_free');
-    console.log(plan)
 
     // get job details
     const job = await getJobDetails(id);
@@ -78,9 +74,7 @@ const ApplyPage = async({params}) => {
                 <div className="mx-auto max-w-2xl rounded-2xl border border-white/10 bg-[#111111] p-6">
                     <div className="flex items-center justify-between">
                         <h2 className="font-semibold">Your applications this month</h2>
-                        <span className="rounded-full bg-[#5C53FE]/20 px-3 py-1 text-xs font-medium text-[#8F89FF]">
-                            {plan.name} plan
-                        </span>
+                        <Chip color="accent" variant="soft" size="sm">{plan.name} plan</Chip>
                     </div>
 
                     {/* Progress bar */}
@@ -94,14 +88,23 @@ const ApplyPage = async({params}) => {
                         You have applied to {applied} out of {limit} jobs.
                     </p>
 
+                    {/* Always show the plans link, so users can see the plans before they reach the limit */}
+                    {!isLimitReached && (
+                        <p className="mt-3 text-sm text-gray-400">
+                            Need more applications? Upgrade your account to unlock more.{" "}
+                            <Link href="/plans" className="text-[#8F89FF] hover:underline">
+                                View plans
+                            </Link>
+                        </p>
+                    )}
+
                     {/* Upgrade message when the limit is reached */}
                     {isLimitReached && (
                         <div className="mt-5 rounded-lg border border-red-500/30 bg-red-500/10 p-4">
                             <p className="text-sm text-red-300">
                                 You reached your monthly limit. Upgrade your plan to apply for more jobs.
                             </p>
-                            
-                            {/* TODO: link to the plan purchase page */}
+
                             <Link
                                 href="/plans"
                                 className={buttonVariants({ variant: "primary", className: "mt-3 bg-[#5C53FE] hover:bg-[#4A41E0]" })}

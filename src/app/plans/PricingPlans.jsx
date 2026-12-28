@@ -74,7 +74,7 @@ const plans = {
   ],
 };
 
-const PricingPlans = () => {
+const PricingPlans = ({ currentPlanId, expiresAtText }) => {
   const [audience, setAudience] = useState("seekers");
 
   return (
@@ -142,7 +142,17 @@ const PricingPlans = () => {
               >
                 Get Started
               </Link>
-            ) : (
+            ) : plan.id === currentPlanId ? (
+              // the user already has this plan, so it cannot be bought again until it ends
+              <div className="mt-8">
+                <Button isDisabled className="w-full">
+                  Current Plan
+                </Button>
+                {expiresAtText && (
+                  <p className="mt-2 text-center text-xs text-gray-400">Active until {expiresAtText}</p>
+                )}
+              </div>
+            ): (
               <form action="/api/checkout_sessions" method="POST" className="mt-8">
                 {/* tell the API which plan was chosen */}
                 <input type="hidden" name="audience" value={audience} />

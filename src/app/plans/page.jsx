@@ -1,5 +1,7 @@
 import { FiChevronDown } from "react-icons/fi";
 import PricingPlans from "./PricingPlans";
+import { getUserSession } from "@/lib/core/session";
+import { getActiveSubscription } from "@/lib/actions/subscription";
 
 
 // Change these answers to match your real policy
@@ -25,7 +27,21 @@ const faqs = [
   },
 ];
 
-const PricingPage = () => {
+const PricingPage = async() => {
+  // the plan the user has now (only if it is not expired)
+  const user = await getUserSession();
+
+  const userEmail = user?.email
+  const activeSubscription = await getActiveSubscription(userEmail);
+
+  // text is made here on the server, so the server and the browser show the same date
+  const expiresAtText = activeSubscription?.expiresAt
+    ? new Date(activeSubscription.expiresAt).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      })
+    : "";
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 text-white sm:px-6 lg:px-8">
       {/* Heading */}
@@ -37,7 +53,7 @@ const PricingPage = () => {
       </div>
 
       {/* Toggle and plan cards */}
-      <PricingPlans />
+      <PricingPlans currentPlanId={activeSubscription?.planId} expiresAtText={expiresAtText}/>
 
       {/* FAQ */}
       <div className="mx-auto mt-20 max-w-3xl">

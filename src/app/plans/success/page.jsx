@@ -3,6 +3,8 @@ import { redirect } from 'next/navigation'
 import { buttonVariants } from '@heroui/react'
 import { FiCheck, FiAlertCircle } from 'react-icons/fi'
 import { stripe } from '@/lib/stripe'
+import { getUserSession } from '@/lib/core/session'
+import { postSubscriptionData } from '@/lib/actions/subscription'
 
 export default async function Success({ searchParams }) {
   const { session_id } = await searchParams
@@ -14,7 +16,8 @@ export default async function Success({ searchParams }) {
     status,
     customer_details,
     amount_total,
-    currency
+    currency,
+    metadata
   } = await stripe.checkout.sessions.retrieve(session_id, {
     expand: ['line_items', 'payment_intent']
   })
@@ -24,8 +27,19 @@ export default async function Success({ searchParams }) {
   }
 
   if (status === 'complete') {
+    // check who and what buy
+    const user = await getUserSession()
+
+    const subsInfo = {
+      email: user?.email || customer_details?.email, // Stripe field is "email", not "customerEmail"
+      planId: metadata?.planId,
+      stripeSessionId: session_id, // so a page refresh does not save it twice
+    }
 
     // update the user table about the new plan
+    const result = await postSubscriptionData(subsInfo)
+    
+
     // 1900 -> "$19.00"
     const amount = new Intl.NumberFormat('en-US', {
       style: 'currency',

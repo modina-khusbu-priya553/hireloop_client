@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { auth } from "../auth"
 import { headers } from "next/headers";
 
@@ -11,3 +12,14 @@ export const getUserSession = async () => {
 
     return session?.user || null;
 }
+
+// role based function for protected route
+
+export const requireRole = async(role) =>{
+    const user = await getUserSession();
+    if (!user) return redirect("/signin");
+    if(user?.userRole !== role){
+        return redirect("/unauthorized")
+    }
+}
+

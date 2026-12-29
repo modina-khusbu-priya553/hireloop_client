@@ -15,8 +15,7 @@ import { authClient } from "@/lib/auth-client";
 const navLinks = [
   { label: "Browse Jobs", href: "/jobs" },
   { label: "Company", href: "/company" },
-  { label: "Pricing", href: "/plans" },
-  { label: "Dashboard", href: "/dashboard" },
+  { label: "Pricing", href: "/plans" }, 
 ];
 
 export default function Navbar() {
@@ -32,6 +31,13 @@ export default function Navbar() {
     return null;
   }
 
+
+  // (/dashboard/seeker, /dashboard/recruiter or /dashboard/admin)
+  const links = user
+    ? [...navLinks, { label: "Dashboard", href: `/dashboard/${user.userRole || "seeker"}` }]
+    : navLinks;
+
+  
 
   // Handle sign out
   const handleSignOut = async () => {
@@ -69,7 +75,7 @@ export default function Navbar() {
           {/* Desktop: links, divider, buttons (right side) */}
           <div className="hidden items-center gap-6 md:flex">
             <ul className="flex items-center gap-6">
-              {navLinks.map((link) => (
+               {links.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={linkClass(link.href)}>
                     {link.label}
@@ -157,7 +163,7 @@ export default function Navbar() {
         {isOpen && (
           <div id="mobile-menu" className="border-t border-white/10 px-4 py-4 md:hidden">
             <ul className="flex flex-col gap-4">
-              {navLinks.map((link) => (
+               {links.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} onClick={closeMenu} className={`block ${linkClass(link.href)}`}>
                     {link.label}

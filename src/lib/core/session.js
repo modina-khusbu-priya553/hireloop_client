@@ -21,5 +21,6 @@ export const requireRole = async(role) =>{
     if(user?.userRole !== role){
         return redirect("/unauthorized")
     }
+    return user;
 }
 

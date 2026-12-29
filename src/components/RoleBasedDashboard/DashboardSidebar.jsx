@@ -63,7 +63,7 @@ export default function DashboardSidebar({ mobileOpen, onClose }) {
   // End the session, then go to the homepage
   const handleLogout = async () => {
     await authClient.signOut();
-    router.push("/");
+    router.push("/signin");
     router.refresh();
   };
 

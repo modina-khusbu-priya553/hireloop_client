@@ -2,6 +2,11 @@ import { serverFetch } from "../core/server";
 import { getUserSession } from "../core/session";
 
 
+// get all companies for the admin dashboard
+export const getAllCompanies = async() =>{
+    return serverFetch(`/api/companies`);
+}
+
 // get the company data not all or not the create one but with the company id one
 
 

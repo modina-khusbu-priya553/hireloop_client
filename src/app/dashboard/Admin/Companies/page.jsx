@@ -1,6 +1,6 @@
 import React from 'react';
 
-const AdminCompanies = () => {
+const AdminCompaniesPage = () => {
     return (
         <div>
             admin companies
@@ -8,4 +8,4 @@ const AdminCompanies = () => {
     );
 };
 
-export default AdminCompanies;
+export default AdminCompaniesPage;

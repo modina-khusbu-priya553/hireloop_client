@@ -53,20 +53,41 @@ const AddNewJobsForm = ({ company }) => {
     <div className="mx-auto max-w-4xl text-white">
       {/* Header */}
       <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-6">
-        <div>
+        <div className="space-y-2">
           <p className="text-xs text-gray-400">
             <Link href="/dashboard/recruiter/manage-jobs">Manage Jobs</Link> {">"}{" "}
             <span className="text-[#8F89FF]">Create New Listing</span>
           </p>
-          <h1 className="mt-1 text-3xl font-bold">Post a New Job</h1>
-          <p className="mt-1 text-sm text-gray-400">Fill in the details to attract qualified talent.</p>
+          <div>
+            <h1 className="mt-1 text-3xl font-bold">Post a New Job</h1>
+            <p className="mt-1 text-sm text-gray-400">Fill in the details to attract qualified talent.</p>
+          </div>
+
+          <div className="border border-white/10 rounded-xl">
+            <span className="flex items-center gap-1 p-2">
+              <p className="text-sm text-gray-400">Posting as:</p>
+              <h2 className="text-sm font-semibold">{company?.name}</h2>
+            </span>
+          </div>
         </div>
         <Button type="submit" form="add-job-form" className="bg-[#5C53FE] hover:bg-[#4A41E0]">
           Publish Job
         </Button>
       </div>
 
-      <Form id="add-job-form" onSubmit={handleSubmit} className="mt-8 w-full gap-8">
+      {/* Company Status Alert before posting job */}
+
+      {company.status !== "Approved" && (
+        <div className="mt-8 rounded-lg border border-yellow-500 bg-yellow-500/10 p-4">
+          <p className="text-sm text-yellow-300">
+            Your company is not approved yet. Please wait for approval before posting jobs.
+          </p>
+        </div>
+      )}
+
+      {/*Conditional Post Job Form */}
+
+      { company.status === "Approved" && <Form id="add-job-form" onSubmit={handleSubmit} className="mt-8 w-full gap-8">
         {/* 1. Basic information */}
         <Fieldset className="w-full">
           <Fieldset.Legend className="mb-4 text-sm font-semibold">1. Basic Information</Fieldset.Legend>
@@ -221,7 +242,7 @@ const AddNewJobsForm = ({ company }) => {
             </TextField>
           </Fieldset.Group>
         </Fieldset>
-      </Form>
+      </Form>}
     </div>
   );
 };

@@ -45,6 +45,8 @@ const CompanyDetails = ({ company }) => {
           </div>
         </div>
 
+        {/* Edit Company Details Button */}
+
         <Link
           href="/"
           className={buttonVariants({ variant: "outline", className: "border-white/20 text-white" })}

@@ -13,12 +13,15 @@ const CompanyContent = async () => {
   try {
     const companyData = await getRecruiterCompany(user?.id);
     company = companyData?._id ? companyData : null;
+    
+
   } catch (error) {
     // e.g. the server sent an empty response because there is no company yet
     console.error("Could not get the company:", error);
   }
+ 
 
-  return company ? <CompanyDetails company={company} recruiter={user} /> : <CompanyEmpty recruiter={user} />;
+  return company ? <CompanyDetails company={company} recruiter={user} /> : <CompanyEmpty recruiter={user} company={company} />;
 };
 
 // Shown while the user and company data are loading

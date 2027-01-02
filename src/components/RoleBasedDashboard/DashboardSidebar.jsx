@@ -30,7 +30,7 @@ const navMenu = {
     { title: "Dashboard", path: "/dashboard/admin" },
     { title: "Manage Users", path: "/dashboard/admin/manage-users" },
     { title: "Settings", path: "/dashboard/admin/settings" },
-    { title: "Company", path: "/dashboard/admin/company" },
+    { title: "Companies", path: "/dashboard/admin/companies" },
     { title: "Payment", path: "/dashboard/admin/payment" },
     { title: "Jobs", path: "/dashboard/admin/jobs" },
   ],

@@ -13,8 +13,8 @@ const labelClass = "text-sm font-medium text-white";
 const industries = ["Technology", "Finance", "Healthcare", "Education", "Marketing", "Manufacturing", "Retail", "Other"];
 const employeeRanges = ["1-10", "11-50", "51-200", "201-500", "500+"];
 
-const CompanyRegisterForm = ({ recruiter}) => {
-  console.log(recruiter)
+const CompanyRegisterForm = ({ recruiter, company}) => {
+
   const router = useRouter();
   const [fileName, setFileName] = useState("");
   const [loading, setLoading] = useState(false);
@@ -52,8 +52,9 @@ const CompanyRegisterForm = ({ recruiter}) => {
         // the form shows "https://" before the website, so add it back here
         website: data.website ? "https://" + data.website.replace(/^https?:\/\//, "") : "",
         logo: logoUrl,
-        status: "pending",
-        recruiterId:  recruiter.id
+        status: company && company.status ? company.status: "pending", 
+        //Retains status if updating profile details
+        recruiterId: recruiter.id
       };
 
       // Save the company
@@ -63,7 +64,7 @@ const CompanyRegisterForm = ({ recruiter}) => {
         toast.success("Company registration successful");
         formEl.reset();
         setFileName("");
-        router.push("/dashboard/recruiter");
+        router.push("/dashboard/recruiter/company");
       } else {
         toast.error("Could not register. Please try again.");
       }

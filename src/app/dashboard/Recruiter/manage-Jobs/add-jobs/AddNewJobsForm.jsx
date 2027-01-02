@@ -77,7 +77,7 @@ const AddNewJobsForm = ({ company }) => {
 
       {/* Company Status Alert before posting job */}
 
-      {company.status !== "Approved" && (
+      {company.status?.toLowerCase() !== "approved" && (
         <div className="mt-8 rounded-lg border border-yellow-500 bg-yellow-500/10 p-4">
           <p className="text-sm text-yellow-300">
             Your company is not approved yet. Please wait for approval before posting jobs.
@@ -87,7 +87,7 @@ const AddNewJobsForm = ({ company }) => {
 
       {/*Conditional Post Job Form */}
 
-      { company.status === "Approved" && <Form id="add-job-form" onSubmit={handleSubmit} className="mt-8 w-full gap-8">
+      { company.status?.toLowerCase() === "approved" && <Form id="add-job-form" onSubmit={handleSubmit} className="mt-8 w-full gap-8">
         {/* 1. Basic information */}
         <Fieldset className="w-full">
           <Fieldset.Legend className="mb-4 text-sm font-semibold">1. Basic Information</Fieldset.Legend>

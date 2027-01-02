@@ -1,5 +1,10 @@
+'use client';
+
+import React from "react";
 import Image from "next/image";
 import { Button, Chip, Table } from "@heroui/react";
+import { UpdatedCompanyStatus } from "@/lib/actions/companies";
+import { toast } from "react-toastify";
 
 // Chip color for each company status
 const statusColor = {
@@ -19,14 +24,30 @@ const formatDate = (date) =>
 const CompanyTable = ({ companies }) => {
 
     // Handle Company Approve and Reject actions (to be implemented)
-    const handleApprove = (companyId) => {
+    const handleApprove = async (companyId) => {
         console.log(`Approve company with ID: ${companyId}`);
-        // Add API action call here to approve the company, then refresh the table or update the state
+        // Fetch Updated Company Status from the API to update the status of the company by Admin
+        const updatedCompanies = await UpdatedCompanyStatus(companyId, { status: "approved" });
+
+        if (updatedCompanies?.modifiedCount > 0) {
+            toast.success(`company has been approved successfully.`);
+        // router.refresh(); 
+        } else {
+            toast.error("Could not update the company. Please try again.");
+        }
+        
     };
 
-    const handleReject = (companyId) => {
+    const handleReject = async (companyId) => {
         console.log(`Reject company with ID: ${companyId}`);
         // Add API action call here to reject the company, then refresh the table or update the state
+        const updatedCompanies = await UpdatedCompanyStatus(companyId, { status: "rejected" });
+        if (updatedCompanies?.modifiedCount > 0) {
+            toast.success(`company has been rejected successfully.`);
+        // router.refresh(); 
+        } else {
+            toast.error("Could not update the company. Please try again.");
+        }
     };
 
     return (
@@ -81,12 +102,12 @@ const CompanyTable = ({ companies }) => {
                     <Table.Cell>
                     <div className="flex items-center gap-2">
                         {company.status?.toLowerCase() !== "approved" && (
-                        <Button size="sm" variant="secondary">
+                        <Button onClick={() => handleApprove(company._id)} size="sm" variant="secondary">
                             Approve
                         </Button>
                         )}
                         {company.status?.toLowerCase() !== "rejected" && (
-                        <Button size="sm" variant="danger-soft">
+                        <Button onClick={() => handleReject(company._id)} size="sm" variant="danger-soft">
                             Reject
                         </Button>
                         )}
